@@ -2,2127 +2,484 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#100c22">
-<title>Shahad</title>
-<meta name="description" content="Shahad Alqahtani — mobile & full-stack developer · iOS & Android">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1428">
+<title>Shahad Alqahtani — Portfolio</title>
+<meta name="description" content="Shahad Alqahtani, software developer. iOS, Android, and web. Selected work, path, and contact.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --glass: rgba(255,255,255,0.16);
-  --ink: #f5f5f7;
-  --ink-dim: rgba(245,245,247,0.78);
-  --dock: rgba(255,255,255,0.2);
-  --sheet: #f2f2f7;
-  --sheet-ink: #1c1c1e;
-  --sheet-muted: #6c6c70;
-  --line: rgba(60,60,67,0.18);
-  --blue: #0a84ff;
-  --radius-app: 22.5%;
-  --safe-b: env(safe-area-inset-bottom, 0px);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-  --bezel: #0a0a0b;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
-body {
-  font-family: var(--font);
-  background: #100c22;
-  color: var(--ink);
-  min-height: 100dvh;
-  -webkit-font-smoothing: antialiased;
-  overflow: hidden;
-}
-.scene {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: #100c22;
-}
-.scene-plate {
-  --zoom: 1.05;
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  width: calc(max(100vw, 100dvh * 16 / 9) * var(--zoom));
-  height: calc(max(100dvh, 100vw * 9 / 16) * var(--zoom));
-  transform: translate(-50%, -62%);
-}
-.scene-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  pointer-events: none;
-  user-select: none;
-}
-.night {
-  position: absolute;
-  z-index: 1;
-  left: 10%;
-  right: 9%;
-  top: 3%;
-  height: 50%;
-  overflow: hidden;
-  pointer-events: none;
-}
-.night::after {
-  content: '';
-  position: absolute;
-  left: 5%;
-  right: 5%;
-  bottom: 0;
-  height: 42%;
-  background: radial-gradient(ellipse at 50% 100%, rgba(168, 112, 210, 0.22), transparent 70%);
-}
-.starfield { position: absolute; inset: 0; }
-.star {
-  position: absolute;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.2;
-  box-shadow: 0 0 6px rgba(214, 204, 255, 0.55);
-  animation: twinkle var(--tw, 3.4s) ease-in-out infinite;
-  animation-delay: var(--td, 0s);
-}
-.star-bright {
-  box-shadow: 0 0 10px 3px rgba(232, 220, 255, 0.95);
-}
-.star-spark {
-  background: transparent;
-  box-shadow: none;
-}
-.star-spark::before,
-.star-spark::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: #fff;
-  box-shadow: 0 0 8px rgba(220, 206, 255, 0.9);
-}
-.star-spark::before {
-  width: 14px;
-  height: 1.5px;
-  transform: translate(-50%, -50%);
-}
-.star-spark::after {
-  width: 1.5px;
-  height: 14px;
-  transform: translate(-50%, -50%);
-}
-.star-drift {
-  animation:
-    twinkle var(--tw, 3.4s) ease-in-out infinite,
-    drift var(--dd, 22s) ease-in-out infinite alternate;
-  animation-delay: var(--td, 0s), var(--ddelay, 0s);
-}
-.shoot {
-  position: absolute;
-  width: 210px;
-  height: 2px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, transparent 0%, rgba(186, 168, 255, 0.15) 28%, rgba(232, 222, 255, 0.75) 72%, #fff 100%);
-  filter: drop-shadow(0 0 6px rgba(198, 176, 255, 0.85));
-  opacity: 0;
-  animation: shoot var(--sd, 1.35s) linear forwards;
-  pointer-events: none;
-}
-.shoot::after {
-  content: '';
-  position: absolute;
-  right: -1px;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 10px 2px rgba(230, 220, 255, 0.95);
-}
-@keyframes twinkle {
-  0%, 100% { opacity: 0.12; filter: brightness(0.55); }
-  50% { opacity: 1; filter: brightness(1.35); }
-}
-@keyframes drift {
-  from { translate: 0 0; }
-  to { translate: var(--dx, 10px) var(--dy, -6px); }
-}
-@keyframes shoot {
-  0% { transform: translate3d(0, 0, 0) rotate(var(--rot, 26deg)); opacity: 0; }
-  14% { opacity: 1; }
-  100% { transform: translate3d(var(--sx, 180px), var(--sy, 78px), 0) rotate(var(--rot, 26deg)); opacity: 0; }
-}
-.hold {
-  position: absolute;
-  z-index: 2;
-  left: 38.3%;
-  top: 54.2%;
-  width: 23.8%;
-  height: 31.4%;
-}
-.scene-photo-tall { display: none; }
-@media (max-width: 899px) {
-  .scene-photo-wide,
-  .scene-photo-tall,
-  .night { display: none; }
-  .scene,
-  .scene-plate {
-    background: #07070a;
+  :root {
+    --ink: #1a1428;
+    --muted: #5c5468;
+    --line: #e4dcd0;
+    --paper: #f6f1ea;
+    --card: #fffdf9;
+    --plum: #4c3470;
+    --focus: #7c3aed;
   }
-  .scene-plate {
-    --zoom: 1;
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  a { color: var(--plum); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100dvh;
-    transform: none;
+    z-index: 5;
+    background: rgba(246, 241, 234, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .hold {
-    position: absolute;
-    inset: 0;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    transform: none;
+  .top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
   }
-  .phone-shell {
-    height: 100%;
+  .brand { font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  nav { display: flex; gap: 18px; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--plum); }
+  .hero { padding: 64px 0 28px; }
+  h1 {
+    font-family: "IBM Plex Serif", serif;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+    font-weight: 500;
+  }
+  .lede { max-width: 62ch; font-size: 19px; margin: 0 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .facts li {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+  .links a { font-weight: 500; }
+  h2 {
+    font-family: "IBM Plex Serif", serif;
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    margin: 56px 0 8px;
+  }
+  .section-note { color: var(--muted); margin: 0 0 20px; }
+  .case {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 0 0 16px;
+  }
+  .case header { display: flex; gap: 12px; align-items: center; }
+  .case img.logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #111;
+  }
+  .case h3 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+  .meta { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .case p { margin: 12px 0 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tags span {
+    font-size: 13px;
+    background: #f3ece3;
+    border-radius: 999px;
+    padding: 3px 8px;
+  }
+  .shots { display: flex; gap: 10px; align-items: flex-start; }
+  .shots button {
+    border: 0;
     padding: 0;
-    border-radius: 0;
-    background: #07070a;
-    box-shadow: none;
+    background: #111;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    width: min(180px, 42%);
   }
-  .stage,
-  .stage.is-home {
-    border-radius: 0;
-    background: #121018;
+  .shots img { display: block; width: 100%; height: auto; }
+  .shots figcaption { display: block; color: #ddd; font-size: 12px; padding: 6px 8px 8px; text-align: center; }
+  .wide .shots button { width: min(420px, 100%); }
+  .private {
+    border: 1px dashed var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    background: transparent;
   }
-  .stage.is-home::before { opacity: 0; }
-  .island { display: none; }
-  .site-head { padding-top: 18px; }
-  .phone { padding: 0; background: #121018; }
-}
-@media (min-width: 900px) {
-  .scene-plate {
-    --zoom: 1.52;
-    top: 50%;
-    transform: translate(-50%, -64%);
+  .path { display: grid; gap: 12px; }
+  .path article, .skills {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
   }
-  .night {
-    left: 8%;
-    right: 8%;
-    top: 31%;
-    height: 20%;
+  .path h3 { margin: 0 0 4px; }
+  .path p { margin: 0; color: var(--muted); }
+  .skills ul { margin: 8px 0 0; padding-left: 18px; }
+  footer { padding: 28px 0 48px; color: var(--muted); }
+  #viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 12, 24, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 20;
   }
-}
-button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
-
-.phone-shell {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-}
-
-.stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  container-type: inline-size;
-  border-radius: 3.4% / 6.2%;
-  background: #0d1b2a url('assets/life/grad.jpg') center 35% / cover no-repeat;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
-  transition: background 0.55s ease;
-}
-.stage::before {
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(8,16,28,0.35) 0%, rgba(8,16,28,0.15) 35%, rgba(8,16,28,0.55) 100%),
-    radial-gradient(ellipse at 50% 20%, transparent 30%, rgba(0,0,0,0.35) 100%);
-  pointer-events: none;
-  z-index: 0;
-  transition: opacity 0.55s ease, background 0.55s ease;
-}
-/* home wallpaper after unlock — deep black with soft aurora */
-.stage.is-home {
-  background: #16131f;
-}
-.stage.is-home::before { opacity: 0; }
-.stage > * { position: relative; z-index: 1; }
-.island { display: none; }
-
-/* memory collage on lock */
-.lock-memories {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-.lock-polaroid {
-  position: absolute;
-  width: 112px;
-  padding: 6px 6px 20px;
-  background: #fff;
-  box-shadow: 0 14px 32px rgba(0,0,0,0.4);
-  border-radius: 4px;
-}
-.lock-polaroid img {
-  width: 100%;
-  height: 88px;
-  object-fit: cover;
-  display: block;
-  background: #ddd;
-}
-.lock-polaroid span {
-  display: block;
-  margin-top: 5px;
-  font-size: 0.52rem;
-  font-weight: 700;
-  color: #2a2a2a;
-  text-align: center;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-.lock-polaroid--hero {
-  width: 148px;
-  left: 50%;
-  top: 42%;
-  margin-left: -74px;
-  transform: rotate(-3deg);
-  z-index: 3;
-  opacity: 0.95;
-  padding-bottom: 24px;
-}
-.lock-polaroid--hero img { height: 118px; object-fit: cover; object-position: center 30%; }
-.lock-polaroid--1 { left: -26px; top: 34%; transform: rotate(-18deg); z-index: 1; opacity: 0.9; }
-.lock-polaroid--2 { right: -28px; top: 30%; transform: rotate(16deg); z-index: 1; opacity: 0.9; }
-.lock-polaroid--3 { left: 6%; bottom: 20%; transform: rotate(8deg); width: 98px; z-index: 2; opacity: 0.88; }
-.lock-polaroid--3 img { height: 76px; }
-.lock-polaroid--4 { right: 4%; bottom: 18%; transform: rotate(-10deg); width: 98px; z-index: 2; opacity: 0.88; }
-.lock-polaroid--4 img { height: 76px; }
-.lock-quote {
-  position: absolute;
-  left: 50%;
-  bottom: 34%;
-  transform: translateX(-50%) rotate(-2deg);
-  z-index: 4;
-  background: rgba(255,255,255,0.92);
-  color: #1c1c1e;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 6px 10px;
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-  white-space: nowrap;
-}
-.lock-quote em {
-  font-style: normal;
-  color: #5b4bdb;
-}
-.island {
-  position: absolute;
-  top: 11px; left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  width: 118px; height: 34px;
-  background: #000;
-  border-radius: 20px;
-  box-shadow: 0 0 0 1px rgba(0,0,0,0.5);
-  pointer-events: none;
-}
-.island::after {
-  content: '';
-  position: absolute;
-  right: 18px; top: 50%;
-  width: 10px; height: 10px;
-  margin-top: -5px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #1a3a4a, #0a1520 70%);
-  box-shadow: inset 0 0 0 1px rgba(80,140,180,0.25);
-}
-
-/* lock */
-.lock {
-  position: absolute; inset: 0; z-index: 40;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: space-between;
-  padding: 78px 28px calc(28px + var(--safe-b));
-  background: transparent;
-  transition: opacity .5s ease, transform .5s cubic-bezier(0.22,1,0.36,1);
-}
-.lock.is-out {
-  opacity: 0; transform: translateY(-12%);
-  pointer-events: none;
-}
-.lock-time { text-align: center; margin-top: 36px; position: relative; z-index: 2; }
-.lock-clock {
-  font-size: clamp(4.6rem, 19vw, 5.6rem);
-  font-weight: 200;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  text-shadow: 0 2px 24px rgba(0,0,0,0.25);
-}
-.lock-date {
-  font-size: 1.15rem;
-  font-weight: 500;
-  margin-top: 0.15rem;
-  color: var(--ink);
-  text-shadow: 0 1px 12px rgba(0,0,0,0.3);
-}
-.lock-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  margin-top: 1.35rem;
-  opacity: 0.95;
-  text-shadow: 0 1px 10px rgba(0,0,0,0.35);
-}
-.lock-bottom {
-  width: 100%;
-  display: flex; flex-direction: column; align-items: center; gap: 22px;
-  position: relative; z-index: 2;
-}
-.lock-actions {
-  width: 100%;
-  display: flex; justify-content: space-between;
-  padding: 0 8px;
-}
-.lock-fab {
-  width: 50px; height: 50px; border-radius: 50%;
-  background: rgba(255,255,255,0.18);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.12);
-  display: grid; place-items: center;
-  font-size: 1.15rem;
-  pointer-events: none;
-}
-.lock-hint {
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  color: rgba(255,255,255,0.85); font-size: 0.8rem; font-weight: 500;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.35);
-}
-.lock-bar {
-  width: 134px; height: 5px; border-radius: 99px;
-  background: rgba(255,255,255,0.7);
-  box-shadow: 0 1px 8px rgba(0,0,0,0.2);
-}
-.lock-hit {
-  position: absolute; inset: 0; z-index: 50;
-  cursor: pointer;
-  background: transparent;
-}
-
-/* home chrome */
-.phone {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column;
-  padding: 0;
-  opacity: 0; pointer-events: none;
-  transition: opacity .4s ease;
-}
-.phone.is-on { opacity: 1; pointer-events: auto; }
-.stage > #phone {
-  position: absolute;
-  inset: 0;
-}
-.status { display: none; }
-.site-head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 10px 14px 8px;
-  flex-shrink: 0;
-}
-.brand { min-width: 0; }
-.brand strong {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #f6f3fb;
-}
-.brand span {
-  display: block;
-  margin-top: 1px;
-  font-size: 0.66rem;
-  color: #b9b2c8;
-}
-.site-nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  flex-shrink: 0;
-  background: #100e18;
-  border-top: 1px solid rgba(214, 198, 240, 0.16);
-}
-.site-nav button {
-  padding: 11px 4px 10px;
-  color: #b9b2c8;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-.site-nav button:hover { color: #f6f3fb; }
-.site-nav button.active {
-  color: #f4eeff;
-  box-shadow: inset 0 -2px 0 #c4b2f0;
-}
-.work-intro {
-  padding: 12px 14px 8px;
-}
-.work-intro p {
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(196, 178, 240, 0.85);
-  margin-bottom: 2px;
-}
-.work-intro h2 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: #f4f2f8;
-}
-.work-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  padding: 0 12px 16px;
-}
-.work-card {
-  display: block;
-  text-align: left;
-  background: #221e2c;
-  border: 1px solid rgba(214, 198, 240, 0.14);
-  border-radius: 12px;
-  padding: 12px 12px 13px;
-  color: #f6f3fb;
-}
-.work-kicker {
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
-  color: #c4b2f0;
-  margin-bottom: 4px;
-}
-.work-body h3 {
-  font-size: 0.98rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: #f6f3fb;
-}
-.work-body .story {
-  margin-top: 8px;
-  font-size: 0.74rem;
-  line-height: 1.5;
-  color: #ddd6ea;
-}
-.work-body ul {
-  margin-top: 8px;
-  display: grid;
-  gap: 4px;
-  list-style: none;
-}
-.work-body li {
-  font-size: 0.7rem;
-  line-height: 1.4;
-  color: #c9c2d6;
-  padding-left: 0.7rem;
-  position: relative;
-}
-.work-body li::before {
-  content: '';
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #c4b2f0;
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-}
-.work-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 10px;
-}
-.work-tags span {
-  font-size: 0.6rem;
-  color: #ddd4f4;
-  background: #2c2738;
-  padding: 3px 7px;
-  border-radius: 99px;
-}
-.work-link {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 0.68rem;
-  color: #c4b2f0;
-}
-@media (max-width: 899px) {
-  .apps { gap: 16px 8px; padding: 6px 8px 18px; }
-  .app-icon { width: 64px; }
-  .app-name { font-size: 0.72rem; }
-  .site-head { padding: 18px 14px 6px; }
-  .brand strong { font-size: 1.05rem; }
-  .brand span { font-size: 0.75rem; }
-  .site-nav button { font-size: 0.92rem; padding: 14px 4px 12px; }
-  .work-body h3 { font-size: 1.05rem; }
-  .work-body .story { font-size: 0.88rem; }
-  .work-body li { font-size: 0.82rem; }
-}
-
-.status {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 0 18px 8px;
-  font-size: 0.78rem; font-weight: 600;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.45);
-  position: relative;
-  z-index: 5;
-}
-.status-right {
-  display: flex; gap: 8px; align-items: center;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
-}
-.status-signal {
-  display: flex; gap: 2px; align-items: flex-end; height: 11px;
-}
-.status-signal i {
-  display: block; width: 3px; background: #fff; border-radius: 1px;
-}
-.status-signal i:nth-child(1) { height: 4px; }
-.status-signal i:nth-child(2) { height: 6px; }
-.status-signal i:nth-child(3) { height: 8px; }
-.status-signal i:nth-child(4) { height: 11px; opacity: 0.35; }
-.status-wifi {
-  width: 16px;
-  height: 12px;
-  display: block;
-}
-.status-wifi svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.status-battery {
-  width: 24px; height: 11px; border: 1.4px solid rgba(255,255,255,0.9);
-  border-radius: 3px; position: relative; padding: 1.5px;
-}
-.status-battery::before {
-  content: ''; position: absolute; right: -3.5px; top: 2.5px;
-  width: 2px; height: 5px; border-radius: 0 1px 1px 0;
-  background: rgba(255,255,255,0.85);
-}
-.status-battery::after {
-  content: ''; display: block; height: 100%; width: 70%;
-  border-radius: 1px; background: #30d158;
-}
-
-.pages {
-  flex: 1; position: relative; overflow: hidden;
-  margin: 0;
-}
-.page {
-  position: absolute; inset: 0;
-  overflow-y: auto; overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  opacity: 0; transform: none;
-  pointer-events: none;
-  transition: opacity .22s ease;
-  padding: 0;
-}
-.page::-webkit-scrollbar { display: none; }
-.page.active {
-  opacity: 1; pointer-events: auto;
-}
-
-/* apps grid */
-.apps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px 10px;
-  padding: 8px 4px;
-}
-@container (min-width: 520px) {
-  .phone { padding: 0; }
-}
-.app {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  min-width: 0;
-}
-.app-icon {
-  position: relative;
-  width: 52px; aspect-ratio: 1;
-  border-radius: var(--radius-app);
-  overflow: hidden;
-  background: #2c2c2e;
-  box-shadow:
-    0 1px 1px rgba(0,0,0,0.12),
-    0 10px 22px rgba(0,0,0,0.28),
-    inset 0 0 0 0.5px rgba(255,255,255,0.28);
-  transition: transform .15s ease;
-}
-.app-icon::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 28%, transparent 55%);
-  pointer-events: none;
-  z-index: 1;
-}
-.app:active .app-icon { transform: scale(0.9); }
-.app-icon img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  background: #111;
-}
-.app-icon.fallback {
-  display: grid; place-items: center;
-  font-size: 0.7rem; font-weight: 700;
-  background: linear-gradient(145deg, #636366, #3a3a3c);
-}
-.app-name {
-  font-size: 0.62rem; font-weight: 500;
-  text-align: center; line-height: 1.15;
-  max-width: 100%;
-  color: #f6f3fb;
-  overflow: hidden; text-overflow: ellipsis;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-}
-
-.widget {
-  margin: 4px 6px 18px;
-  border-radius: 24px;
-  padding: 16px 16px 14px;
-  background: rgba(255,255,255,0.14);
-  backdrop-filter: blur(40px) saturate(160%);
-  -webkit-backdrop-filter: blur(40px) saturate(160%);
-  border: 1px solid rgba(255,255,255,0.22);
-  box-shadow: 0 12px 36px rgba(0,0,0,0.18);
-}
-.widget h2 {
-  font-size: 0.72rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--ink-dim); margin-bottom: 0.45rem;
-}
-.widget .big {
-  font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em;
-  line-height: 1.15; margin-bottom: 0.35rem;
-}
-.widget p { font-size: 0.88rem; color: var(--ink-dim); line-height: 1.35; }
-.widget-row { display: flex; gap: 10px; margin-top: 12px; }
-.pill-mini {
-  flex: 1; text-align: center;
-  background: rgba(0,0,0,0.18);
-  border-radius: 14px; padding: 10px 6px;
-}
-.pill-mini strong { display: block; font-size: 1.05rem; }
-.pill-mini span { font-size: 0.65rem; color: var(--ink-dim); }
-
-/* me / path / hello sheets inside pages */
-.sheet {
-  margin: 0;
-  background: transparent;
-  color: #f6f3fb;
-  border-radius: 0;
-  padding: 14px 14px 20px;
-  min-height: 100%;
-}
-.sheet h1 {
-  font-size: 1.15rem; font-weight: 600; letter-spacing: -0.03em;
-  margin-bottom: 0.15rem;
-}
-.sheet .sub { color: #b9b2c8; font-size: 0.72rem; margin-bottom: 0.9rem; }
-.sheet .card {
-  background: #221e2c; border-radius: 12px;
-  padding: 12px; margin-bottom: 8px;
-  border: 1px solid rgba(214, 198, 240, 0.14);
-}
-.sheet .card h3 { font-size: 0.84rem; font-weight: 600; margin-bottom: 0.15rem; color: #f6f3fb; }
-.sheet .card .meta { font-size: 0.66rem; color: #c4b2f0; margin-bottom: 0.4rem; }
-.sheet .card p, .sheet .card li { font-size: 0.74rem; color: #ddd6ea; line-height: 1.5; }
-.sheet ul { list-style: none; display: grid; gap: 0.35rem; }
-/* Photos app sheet */
-.photos-panel {
-  padding: 8px 14px 20px;
-}
-.photos-head {
-  padding: 8px 4px 12px;
-}
-.photos-head h2 {
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-.photos-head p {
-  font-size: 0.82rem;
-  color: var(--sheet-muted);
-  margin-top: 2px;
-}
-.photos-quote {
-  display: inline-block;
-  margin: 0 0 12px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: #f2f0ff;
-  color: #5b4bdb;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-.photos-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-  border-radius: 16px;
-  overflow: hidden;
-}
-.photos-grid button {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: #ddd;
-}
-.photos-grid button:first-child {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 10;
-}
-.photos-grid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.photos-grid .photos-cert {
-  background: #f5f5f7;
-}
-.photos-grid .photos-cert img {
-  object-fit: contain;
-  padding: 6px;
-}
-.photos-grid span {
-  position: absolute;
-  left: 8px;
-  bottom: 7px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.55);
-  letter-spacing: 0.02em;
-}
-.photos-grid .photos-cert span {
-  color: #1c1c1e;
-  text-shadow: none;
-  background: rgba(255,255,255,0.88);
-  padding: 2px 6px;
-  border-radius: 6px;
-  left: 6px;
-  bottom: 6px;
-}
-.photos-viewer {
-  position: absolute;
-  inset: 0;
-  z-index: 60;
-  display: none;
-  flex-direction: column;
-  background: #000;
-}
-.photos-viewer.open { display: flex; }
-.photos-viewer img {
-  flex: 1;
-  width: 100%;
-  object-fit: contain;
-  background: #000;
-}
-.photos-viewer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px calc(14px + var(--safe-b));
-  color: #fff;
-  background: linear-gradient(transparent, rgba(0,0,0,0.75));
-}
-.photos-viewer-bar p {
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-.photos-viewer-bar button {
-  color: #64d2ff;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.sheet ul li { padding-left: 0.85rem; position: relative; }
-.sheet ul li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); position: absolute; left: 0; top: 0.45em; }
-.contact a.mail {
-  display: block; color: #d9cff8; font-weight: 500; font-size: 0.78rem;
-  margin: 0.25rem 0 0.5rem; word-break: break-all;
-}
-.copy-btn {
-  color: #c4b2f0;
-  font-weight: 500;
-  font-size: 0.72rem;
-}
-.socials { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.socials a {
-  text-align: center; background: #221e2c; border: 1px solid rgba(214,198,240,0.14);
-  border-radius: 8px; padding: 10px 6px; font-size: 0.68rem; font-weight: 500;
-  color: #f6f3fb;
-}
-.socials a:hover { border-color: rgba(196,178,240,0.45); }
-
-.skill-note {
-  font-size: 0.66rem; color: rgba(232,228,242,0.5); margin: 0.1rem 0 0.5rem;
-}
-.skill-board {
-  position: relative;
-  height: 220px;
-  border-radius: 10px;
-  background:
-    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
-    #10131c;
-  background-size: 20px 20px, 20px 20px, auto;
-  border: 1px solid rgba(255,255,255,0.08);
-  overflow: hidden;
-  touch-action: none;
-}
-.skill-box {
-  position: absolute;
-  padding: 0.32rem 0.5rem;
-  border-radius: 6px;
-  background: #1c2230;
-  color: #efeaf8;
-  font-size: 0.62rem;
-  font-weight: 500;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  border: 1px solid rgba(255,255,255,0.1);
-  z-index: 1;
-}
-.skill-box[data-skill-cat="languages"] { color: #e4d9ff; border-color: rgba(196,178,240,0.35); }
-.skill-box[data-skill-cat="ios"] { color: #d7e4ff; }
-.skill-box[data-skill-cat="tools"] { color: #e8e4f2; }
-.skill-box[data-skill-cat="soft"] { color: #cfc6e8; }
-.skill-box.is-dragging { z-index: 5; cursor: grabbing; }
-.skill-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.skill-filters button {
-  font-size: 0.62rem; font-weight: 500;
-  padding: 0.28rem 0.5rem; border-radius: 99px;
-  background: transparent; color: rgba(232,228,242,0.6);
-  border: 1px solid rgba(255,255,255,0.1);
-}
-.skill-filters button.active { color: #e4d9ff; border-color: rgba(196,178,240,0.55); background: transparent; }
-.skill-box.filter-hidden { display: none; }
-.skill-reset {
-  margin-top: 8px; font-size: 0.66rem; color: rgba(196,178,240,0.9); font-weight: 500;
-}
-
-/* dock */
-.dock {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 8px; padding: 14px 16px;
-  margin: 0 2px;
-  border-radius: 32px;
-  background: rgba(255,255,255,0.18);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.28);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-}
-.dock-btn {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-}
-.dock-ico {
-  position: relative;
-  width: 54px; height: 54px;
-  border-radius: var(--radius-app);
-  display: grid; place-items: center;
-  color: #fff;
-  overflow: hidden;
-  box-shadow:
-    0 1px 1px rgba(0,0,0,0.12),
-    0 8px 18px rgba(0,0,0,0.25),
-    inset 0 0 0 0.5px rgba(255,255,255,0.28);
-  transition: transform .12s ease;
-}
-.dock-ico::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 28%, transparent 55%);
-  pointer-events: none;
-}
-.dock-ico svg {
-  width: 26px;
-  height: 26px;
-  display: block;
-  position: relative;
-  z-index: 1;
-}
-.dock-btn.active .dock-ico {
-  outline: 2px solid rgba(255,255,255,0.85);
-  outline-offset: 2px;
-}
-.dock-btn:active .dock-ico { transform: scale(0.9); }
-.dock-btn[data-hub-tab="about"] .dock-ico { background: linear-gradient(180deg, #5ac8fa, #007aff); }
-.dock-btn[data-hub-tab="projects"] .dock-ico { background: linear-gradient(180deg, #64d2ff, #0a84ff); }
-.dock-btn[data-hub-tab="experience"] .dock-ico { background: linear-gradient(180deg, #30d158, #248a3d); }
-.dock-btn[data-hub-tab="connect"] .dock-ico { background: linear-gradient(180deg, #ff9f0a, #ff453a); }
-.dock-label { font-size: 0.62rem; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
-
-/* modal = app sheet */
-.modal {
-  position: absolute; inset: 0; z-index: 50;
-  display: none; align-items: flex-end; justify-content: center;
-}
-.modal.open { display: flex; }
-.modal-bg {
-  position: absolute; inset: 0;
-  background: rgba(0,0,0,0.45);
-}
-.modal-panel {
-  position: relative; z-index: 1;
-  width: 100%; max-height: 88%;
-  overflow: auto;
-  background: var(--sheet); color: var(--sheet-ink);
-  border-radius: 28px 28px 0 0;
-  padding-bottom: calc(18px + var(--safe-b));
-  transform: translateY(24px);
-  transition: transform .3s ease;
-}
-.modal.open .modal-panel { transform: none; }
-.modal-grab {
-  width: 40px; height: 5px; border-radius: 99px;
-  background: #c7c7cc; margin: 10px auto 6px;
-}
-.modal-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #e5e5ea;
-  color: #1c1c1e;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(0,0,0,0.08);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-.modal-close svg {
-  width: 12px;
-  height: 12px;
-  display: block;
-}
-.modal-close:active {
-  background: #d1d1d6;
-  transform: scale(0.94);
-}
-.modal-cover {
-  margin: 8px 16px 0; border-radius: 18px; overflow: hidden;
-  background: #111; min-height: 160px;
-  display: flex; align-items: center; justify-content: center;
-}
-.modal-cover img { max-height: 280px; width: auto; object-fit: contain; }
-.modal-cover--showcase { min-height: 220px; padding: 12px; gap: 8px; display: flex; justify-content: center; }
-.modal-phone { flex: 0 1 120px; border-radius: 14px; overflow: hidden; border: 1px solid #333; background: #000; }
-.modal-phone img { width: 100%; }
-.modal-phone-label { font-size: 0.55rem; text-align: center; padding: 4px; background: #fff; color: #666; }
-.modal-cover--mockup { padding: 12px; min-height: 200px; }
-.modal-cover--mockup img { max-height: 320px; margin: 0 auto; }
-.modal-cover--secret { min-height: 140px; color: #fff; font-size: 0.85rem; }
-.modal-mockup-captions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
-.modal-mockup-captions span { font-size: 0.6rem; background: #e5e5ea; padding: 2px 8px; border-radius: 99px; }
-.modal-head { padding: 14px 18px 6px; }
-.modal-file { font-size: 0.7rem; color: var(--sheet-muted); font-family: ui-monospace, monospace; }
-.modal-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-.modal-sub { font-size: 0.85rem; color: var(--sheet-muted); margin-top: 2px; }
-.modal-body { padding: 6px 18px 10px; }
-.modal-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.modal-meta span { display: block; font-size: 0.62rem; text-transform: uppercase; color: var(--sheet-muted); }
-.modal-meta strong { font-size: 0.85rem; }
-.modal-sec { margin-bottom: 12px; }
-.modal-sec h4 { font-size: 0.78rem; color: var(--sheet-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
-.modal-sec p, .modal-feats { font-size: 0.9rem; color: #3a3a3c; line-height: 1.4; }
-.modal-feats { list-style: none; }
-.modal-feats li { padding-left: 0.8rem; position: relative; margin-bottom: 0.25rem; }
-.modal-feats li::before { content: '•'; position: absolute; left: 0; color: var(--blue); }
-.modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.modal-tag { font-size: 0.72rem; background: #e5e5ea; padding: 4px 8px; border-radius: 8px; }
-.modal-foot { padding: 0 18px; }
-.modal-link {
-  display: inline-flex; align-items: center;
-  background: var(--blue); color: #fff;
-  padding: 0.7rem 1rem; border-radius: 12px;
-  font-weight: 600; font-size: 0.9rem;
-}
-.miro { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
-.miro-spark { font-size: 0.68rem; color: var(--sheet-muted); }
-.miro-phases { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
-.miro-phase { font-size: 0.6rem; background: #e5e5ea; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
-.miro-scroll { overflow-x: auto; border-radius: 8px; }
-.miro-scroll img { height: 150px; width: auto; }
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
-  .star { opacity: 0.8; }
-}
-@media (max-width: 899px) {
-  .stage .app-icon { width: 64px; height: 64px; }
-  #phone { padding: 0; }
-  .pages { min-height: 0; }
-  .site-nav button span { font-size: 0.6rem; }
-}
+  #viewer.open { display: flex; }
+  #viewer img { max-width: min(420px, 100%); max-height: 88vh; border-radius: 18px; }
+  #viewer button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font: inherit;
+    cursor: pointer;
+  }
+  @media (max-width: 800px) {
+    .case { grid-template-columns: 1fr; gap: 14px; }
+    .shots button { width: min(160px, 46%); }
+    .hero { padding-top: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
-<div class="scene">
-<div class="scene-plate">
-<img class="scene-photo scene-photo-wide" src="assets/scene/riyadh-night.jpg" alt="">
-<img class="scene-photo scene-photo-tall" src="assets/scene/riyadh-night-mobile.jpg" alt="">
-<div class="night" aria-hidden="true">
-  <div class="starfield" id="starfield"></div>
-</div>
-<div class="hold">
-<div class="phone-shell">
-  <div class="stage is-home" id="stage">
-    <div class="island" aria-hidden="true"></div>
-    <div class="lock is-out" id="boot-screen" hidden>
-      <button type="button" class="lock-hit" id="bootStartBtn" aria-label="Unlock"></button>
-      <div class="lock-memories" aria-hidden="true">
-        <div class="lock-polaroid lock-polaroid--1">
-          <img src="assets/life/celebrate.jpg" alt="">
-          <span>grad night</span>
-        </div>
-        <div class="lock-polaroid lock-polaroid--2">
-          <img src="assets/life/desk.jpg" alt="">
-          <span>desk</span>
-        </div>
-        <div class="lock-polaroid lock-polaroid--hero">
-          <img src="assets/life/plaque.jpg" alt="">
-          <span>cohort 5 · 2024</span>
-        </div>
-        <div class="lock-polaroid lock-polaroid--3">
-          <img src="assets/life/certificate.jpg" alt="">
-          <span>certificate</span>
-        </div>
-        <div class="lock-polaroid lock-polaroid--4">
-          <img src="assets/life/grad.jpg" alt="">
-          <span>academy</span>
-        </div>
-        <div class="lock-quote">Small Steps · <em>Big Impact</em></div>
-      </div>
-      <div class="lock-time">
-        <div class="lock-clock" id="lockClock">9:41</div>
-        <div class="lock-date" id="lockDate"></div>
-        <p class="lock-name">Shahad Alqahtani</p>
-      </div>
-      <div class="lock-bottom">
-        <div class="lock-actions" aria-hidden="true">
-          <div class="lock-fab">🔦</div>
-          <div class="lock-fab">📷</div>
-        </div>
-        <div class="lock-hint">
-          <span>tap to open</span>
-          <div class="lock-bar"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="phone is-on" id="phone">
-      <header class="site-head">
-        <div class="brand">
-          <strong>Shahad</strong>
-          <span>Software Developer</span>
-        </div>
-      </header>
-
-    <div class="pages" id="hubScreens">
-      <section class="page" data-hub-page="about" id="hub-about">
-        <div class="sheet">
-          <h1>Shahad</h1>
-          <p class="sub">Mobile & Full Stack · Saudi</p>
-          <div class="card">
-            <h3>now</h3>
-            <p class="meta">what I'm doing</p>
-            <ul>
-              <li>building iOS & Android apps</li>
-              <li>shipping products from idea to release</li>
-              <li>full stack when the build needs a server</li>
-            </ul>
-          </div>
-          <div class="card" id="about-education">
-            <h3>school</h3>
-            <p class="meta">2025–26 · Apple Developer Academy</p>
-            <p style="margin-bottom:8px">iOS track · Cohort 5</p>
-            <p class="meta">2020–25 · King Khalid University</p>
-            <p>Computer Science</p>
-          </div>
-          <div class="card" id="hub-skills">
-            <h3>skills</h3>
-            <p class="skill-note">drag the boxes — make a mess if you want</p>
-            <div class="skill-filters">
-              <button type="button" class="skill-filter active" data-skill-cat="all">all</button>
-              <button type="button" class="skill-filter" data-skill-cat="languages">code</button>
-              <button type="button" class="skill-filter" data-skill-cat="ios">mobile</button>
-              <button type="button" class="skill-filter" data-skill-cat="tools">tools</button>
-              <button type="button" class="skill-filter" data-skill-cat="soft">soft</button>
-            </div>
-            <div class="skill-board" id="skillBoard">
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="Swift">Swift</button>
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="Kotlin">Kotlin</button>
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="Java">Java</button>
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="Dart">Dart</button>
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="Python">Python</button>
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="JavaScript">JS</button>
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="C#">C#</button>
-              <button type="button" class="skill-box" data-skill-cat="languages" data-skill="SQL">SQL</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="Android">Android</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="Jetpack Compose">Compose</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="Material Design">Material</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="Flutter">Flutter</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="SwiftUI">SwiftUI</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="UIKit">UIKit</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="Android Studio">Studio</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="Xcode">Xcode</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="MVVM">MVVM</button>
-              <button type="button" class="skill-box" data-skill-cat="ios" data-skill="Core Haptics">Haptics</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="Git">Git</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="Firebase">Firebase</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="Room">Room</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="Retrofit">Retrofit</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="Coroutines">Coroutines</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="REST APIs">REST</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="Figma">Figma</button>
-              <button type="button" class="skill-box" data-skill-cat="tools" data-skill="ASP.NET">ASP.NET</button>
-              <button type="button" class="skill-box" data-skill-cat="soft" data-skill="UI/UX">UI/UX</button>
-              <button type="button" class="skill-box" data-skill-cat="soft" data-skill="Teams">Teams</button>
-              <button type="button" class="skill-box" data-skill-cat="soft" data-skill="Pitching">Pitching</button>
-            </div>
-            <button type="button" class="skill-reset" id="skillReset">reset</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="page active" data-hub-page="projects" id="projects">
-        <div class="apps" id="projectsGrid"></div>
-      </section>
-
-      <section class="page" data-hub-page="experience" id="experience">
-        <div class="sheet">
-          <h1>Path</h1>
-          <p class="sub">work so far</p>
-          <div class="card">
-            <h3>Apple Developer Academy</h3>
-            <p class="meta">Sep 2025 — Jun 2026 · graduate</p>
-            <ul>
-              <li>6+ team apps</li>
-              <li>SwiftUI, Firebase, accessibility</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Asir Municipality</h3>
-            <p class="meta">Jan — Mar 2024 · intern</p>
-            <ul>
-              <li>chatbot + internal tools</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" data-hub-page="connect" id="connect">
-        <div class="sheet contact">
-          <h1>Contact</h1>
-          <p class="sub">email is easiest</p>
-          <div class="card">
-            <h3>Email</h3>
-            <a class="mail" href="mailto:Shahad0x66@gmail.com">Shahad0x66@gmail.com</a>
-            <button type="button" id="connectCopyEmail" class="copy-btn">copy</button>
-          </div>
-          <div class="card">
-            <h3>CV</h3>
-            <a class="mail" href="assets/Shahad_Alqahtani_Resume.html">Open CV</a>
-          </div>
-          <div class="socials">
-            <a href="https://github.com/weuth02x1" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/shahd-al-qahtani-992693382" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.tiktok.com/@shahd0xo" target="_blank" rel="noopener noreferrer">TikTok</a>
-          </div>
-        </div>
-      </section>
-    </div>
-    <nav class="site-nav" id="hubDock" aria-label="Pages">
-      <button class="active" type="button" data-hub-tab="projects" aria-selected="true">Apps</button>
-      <button type="button" data-hub-tab="experience" aria-selected="false">Path</button>
-      <button type="button" data-hub-tab="about" aria-selected="false">Me</button>
-      <button type="button" data-hub-tab="connect" aria-selected="false">Contact</button>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Shahad Alqahtani</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#path">Path</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Software developer.<br>iOS, Android, and the web.</h1>
+      <p class="lede">I design and build products from the first screen through to a working app. Apple Developer Academy graduate, iOS track, Cohort 5. B.S. in Computer Science from King Khalid University. Based in Abha, Saudi Arabia.</p>
+      <ul class="facts">
+        <li>Swift, SwiftUI, Kotlin, Flutter</li>
+        <li>REST, Firebase, ASP.NET</li>
+        <li>Accessibility and haptics</li>
+        <li>Arabic and English</li>
+      </ul>
+      <div class="links">
+        <a href="mailto:Shahad0x66@gmail.com">Shahad0x66@gmail.com</a>
+        <a href="https://github.com/weuth02x1">GitHub</a>
+        <a href="https://www.linkedin.com/in/shahd-al-qahtani-992693382">LinkedIn</a>
+        <a href="assets/Shahad_Alqahtani_CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+  </section>
 
-  <div id="projectModal" class="modal" aria-hidden="true">
-    <div class="modal-bg" id="modalBackdrop"></div>
-    <div class="modal-panel" id="modalPanel">
-      <div class="modal-grab" aria-hidden="true"></div>
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close">
-        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <div id="modalScroll">
-        <div class="modal-cover" id="modalCover"></div>
-        <div class="modal-head">
-          <p class="modal-file" id="modalFile"></p>
-          <h2 class="modal-title" id="modalTitle"></h2>
-          <p class="modal-sub" id="modalSubtitle"></p>
-          <i class="modal-icon" id="modalIcon"></i>
-        </div>
-        <div class="modal-body">
-          <div class="modal-meta" id="modalMeta"></div>
-          <div class="modal-sec"><h4>about</h4><p id="modalOverview"></p></div>
-          <div class="modal-sec"><h4>bits</h4><ul class="modal-feats" id="modalFeatures"></ul></div>
-          <div class="modal-sec"><h4>stack</h4><div class="modal-tags" id="modalTags"></div></div>
-          <div class="modal-sec" id="modalMiroSection" hidden>
-            <div class="miro-spark">academy miro</div>
-            <h4 id="modalMiroTitle">start</h4>
-            <p id="modalMiroCaption"></p>
-            <div class="miro">
-              <div class="miro-phases" id="modalMiroPhases"></div>
-              <div class="miro-scroll" id="modalMiroScroll"><img id="modalMiroImage" alt=""></div>
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="section-note">Each project below is something I built. The pictures are the real screens. Tap one to see it larger.</p>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/sensic.png" alt="">
+            <div>
+              <h3>Sensic</h3>
+              <p class="meta">2025 · Live on the App Store · iOS and Android</p>
             </div>
-          </div>
+          </header>
+          <p>Music for people who feel it. Sound becomes touch: haptic pulses follow the piece, a piano answers under the hand, and practice and recording give the session a shape. Designed accessibility-first.</p>
+          <div class="tags"><span>SwiftUI</span><span>Core Haptics</span><span>Accessibility</span></div>
+          <p><a href="https://apps.apple.com/sa/app/sensic/id6776334462">Open on the App Store</a></p>
         </div>
-        <div class="modal-foot"><a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Open</a></div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/sensic-home.png"><img src="assets/projects/sensic-home.png" alt="Sensic welcome screen"><figcaption>Welcome</figcaption></button>
+          <button type="button" data-full="assets/projects/sensic-practice.png"><img src="assets/projects/sensic-practice.png" alt="Sensic practice screen"><figcaption>Practice</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case wide">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/moviasme.png" alt="">
+            <div>
+              <h3>Moviasme</h3>
+              <p class="meta">2025 · Completed · iOS and Android</p>
+            </div>
+          </header>
+          <p>A movie app on live data. Sign in, browse, search, and open a film. Reviews can be written, edited, and deleted. The profile belongs to the same account.</p>
+          <div class="tags"><span>REST API</span><span>iOS</span><span>Android</span></div>
+          <p><a href="https://github.com/SuhailaH20/Movieisme_Team5_M.git">GitHub</a></p>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/moviasme-showcase.png"><img src="assets/projects/moviasme-showcase.png" alt="Moviasme screens"><figcaption>Sign in and movie detail</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case wide">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/stockmarket-ai.png" alt="">
+            <div>
+              <h3>Stock Market AI</h3>
+              <p class="meta">2024 · Completed · Web</p>
+            </div>
+          </header>
+          <p>A finished web app for someone opening the market for the first time. The outlook is plain: rise or fall, said in language a beginner can use.</p>
+          <div class="tags"><span>ASP.NET</span><span>C#</span><span>JavaScript</span></div>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/stockmarket-ai.png"><img src="assets/projects/stockmarket-ai.png" alt="Stock Market AI"><figcaption>Product</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/learning-journey.svg" alt="">
+            <div>
+              <h3>Learning Journey</h3>
+              <p class="meta">2026 · On GitHub · iOS and Android</p>
+            </div>
+          </header>
+          <p>A habit that stays kind when a day is missed. Set a goal for a week, a month, or a year, keep a streak, and use freeze days when life interrupts.</p>
+          <div class="tags"><span>Habits</span><span>iOS</span><span>Android</span></div>
+          <p><a href="https://github.com/weuth02x1/LearningJ.git">GitHub</a></p>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/learningj-onboarding.png"><img src="assets/projects/learningj-onboarding.png" alt="Learning Journey setup"><figcaption>Setup</figcaption></button>
+          <button type="button" data-full="assets/projects/learningj-activity.png"><img src="assets/projects/learningj-activity.png" alt="Learning Journey progress"><figcaption>Progress</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/athar-icon.png" alt="">
+            <div>
+              <h3>Athar</h3>
+              <p class="meta">2026 · In development · iOS and Android</p>
+            </div>
+          </header>
+          <p>A photo is pinned to a real place, then shared nearby or kept inside a circle. Other drops become a feed you can walk toward. Follow people, save a favorite, and come back to a place you unlocked.</p>
+          <div class="tags"><span>Maps</span><span>Community</span><span>Supabase</span></div>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/athar/logo.png"><img src="assets/projects/athar/logo.png" alt="Athar logo"><figcaption>Brand</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/sanad-icon.png" alt="">
+            <div>
+              <h3>Mr Crab</h3>
+              <p class="meta">2026 · In development · iOS and Android</p>
+            </div>
+          </header>
+          <p>Money tracking that stays readable. A monthly budget shows what is left. Receipts can be scanned. Spending is grouped, a weekly chart shows the month, and bills have a place to sit.</p>
+          <div class="tags"><span>Budget</span><span>Receipt scan</span><span>iOS</span><span>Android</span></div>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/sanad/budget.jpg"><img src="assets/projects/sanad/budget.jpg" alt="Mr Crab budget screen"><figcaption>Budget</figcaption></button>
+          <button type="button" data-full="assets/projects/sanad/invoices.jpg"><img src="assets/projects/sanad/invoices.jpg" alt="Mr Crab invoices screen"><figcaption>Invoices</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/beksela-icon.png" alt="">
+            <div>
+              <h3>Beksela</h3>
+              <p class="meta">2026 · In development · iOS and Android</p>
+            </div>
+          </header>
+          <p>Party games for a room that is already together. Pick a game and start. A letter chain, a bluff to catch, secret missions, and team modes. No cards to deal.</p>
+          <div class="tags"><span>Party games</span><span>iOS</span><span>Android</span></div>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/akhir/01-home.png"><img src="assets/projects/akhir/01-home.png" alt="Beksela home"><figcaption>Home</figcaption></button>
+          <button type="button" data-full="assets/projects/akhir/02-letters.png"><img src="assets/projects/akhir/02-letters.png" alt="Beksela letters"><figcaption>Letters</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/ghala-icon.png" alt="">
+            <div>
+              <h3>Ghala</h3>
+              <p class="meta">2026 · In development · iOS and Android</p>
+            </div>
+          </header>
+          <p>A home between a mother and her daughters. The flows are separate. A task is finished with a photo, so progress is visible. Gifts sit at the end of that proof.</p>
+          <div class="tags"><span>Family</span><span>Habits</span><span>iOS</span><span>Android</span></div>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/ghala/who-uses.png"><img src="assets/projects/ghala/who-uses.png" alt="Ghala profiles"><figcaption>Profiles</figcaption></button>
+          <button type="button" data-full="assets/projects/ghala/mom-home.png"><img src="assets/projects/ghala/mom-home.png" alt="Ghala home"><figcaption>Home</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/rukn-icon.png" alt="">
+            <div>
+              <h3>Rukn</h3>
+              <p class="meta">2026 · In development · iOS and Android</p>
+            </div>
+          </header>
+          <p>Spots and shops on a map. A pin opens a clear detail page. Registering a shop is a short path, not a long form.</p>
+          <div class="tags"><span>Maps</span><span>Places</span><span>iOS</span><span>Android</span></div>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/rukn/spot.png"><img src="assets/projects/rukn/spot.png" alt="Rukn spot"><figcaption>Spot</figcaption></button>
+          <button type="button" data-full="assets/projects/rukn/map.png"><img src="assets/projects/rukn/map.png" alt="Rukn map"><figcaption>Map</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/wessal.png" alt="">
+            <div>
+              <h3>Wessal</h3>
+              <p class="meta">2026 · In development · iOS and Android</p>
+            </div>
+          </header>
+          <p>Picture communication, in the spirit of PECS. Cards are tapped to say something. Each card can carry a photo and a voice recorded by that person. It works offline.</p>
+          <div class="tags"><span>Accessibility</span><span>Offline</span><span>iOS</span><span>Android</span></div>
+          <p><a href="https://github.com/SarahAlowayridhi/weasel.git">GitHub</a></p>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/wessal-categories.png"><img src="assets/projects/wessal-categories.png" alt="Wessal categories"><figcaption>Categories</figcaption></button>
+          <button type="button" data-full="assets/projects/wessal-splash.png"><img src="assets/projects/wessal-splash.png" alt="Wessal splash"><figcaption>Splash</figcaption></button>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <header>
+            <img class="logo" src="assets/projects/icons/orbit.png" alt="">
+            <div>
+              <h3>ORBIT</h3>
+              <p class="meta">2026 · In development · iOS and Android</p>
+            </div>
+          </header>
+          <p>Each goal is its own planet. A galaxy view holds all of them. The day is a list you can check off, and friends can be challenged in real time.</p>
+          <div class="tags"><span>Firebase</span><span>Goals</span><span>iOS</span><span>Android</span></div>
+          <p><a href="https://github.com/Saja12344/todoTask.git">GitHub</a></p>
+        </div>
+        <div class="shots">
+          <button type="button" data-full="assets/projects/orbit-orbs.png"><img src="assets/projects/orbit-orbs.png" alt="ORBIT planets"><figcaption>Planets</figcaption></button>
+          <button type="button" data-full="assets/projects/orbit-today.png"><img src="assets/projects/orbit-today.png" alt="ORBIT today"><figcaption>Today</figcaption></button>
+        </div>
+      </article>
+
+      <article class="private">
+        <h3>A private build</h3>
+        <p class="meta">2025 · Under NDA</p>
+        <p>An investor product: live location on a map, admin controls, and a full delivery from a Figma design to Flutter on iOS and Android, with a REST API behind it. The screens stay private.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <h2>Path</h2>
+      <div class="path">
+        <article>
+          <h3>Apple Developer Academy</h3>
+          <p>Sep 2025 — Jun 2026 · Graduate, iOS track, Cohort 5. Team apps in SwiftUI, Firebase, and accessibility. Sensic, the capstone, is on the App Store.</p>
+        </article>
+        <article>
+          <h3>King Khalid University</h3>
+          <p>2020 — 2025 · B.S. Computer Science.</p>
+        </article>
+        <article>
+          <h3>Asir Municipality</h3>
+          <p>Jan 2024 — Mar 2024 · Developer intern. A citizen chatbot and internal tools.</p>
+        </article>
+      </div>
+      <div class="skills">
+        <h3>Skills</h3>
+        <ul>
+          <li>Mobile: Swift, SwiftUI, UIKit, Kotlin, Jetpack Compose, Flutter, Dart, Android, iOS</li>
+          <li>Web and data: JavaScript, C#, ASP.NET, HTML, REST, SQL, Firebase</li>
+          <li>Practice: Git, Figma, Xcode, Android Studio, accessibility, UI and UX</li>
+        </ul>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="photosModal" class="modal" aria-hidden="true">
-    <div class="modal-bg" id="photosBackdrop"></div>
-    <div class="modal-panel">
-      <div class="modal-grab" aria-hidden="true"></div>
-      <button class="modal-close" id="photosClose" type="button" aria-label="Close">
-        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <div class="photos-panel">
-        <div class="photos-head">
-          <h2>Photos</h2>
-          <p>Academy · certificates · memories</p>
-        </div>
-        <div class="photos-quote">Small Steps · Big Impact</div>
-        <div class="photos-grid" id="photosGrid"></div>
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lede">Email is the easiest way to reach me. I am in Abha, Saudi Arabia.</p>
+      <div class="links">
+        <a href="mailto:Shahad0x66@gmail.com">Shahad0x66@gmail.com</a>
+        <a href="tel:+966564338882">056 433 8882</a>
+        <a href="https://github.com/weuth02x1">GitHub</a>
+        <a href="https://www.linkedin.com/in/shahd-al-qahtani-992693382">LinkedIn</a>
       </div>
     </div>
-  </div>
-
-  <div id="photosViewer" class="photos-viewer" aria-hidden="true">
-    <img id="photosViewerImg" alt="">
-    <div class="photos-viewer-bar">
-      <p id="photosViewerCaption"></p>
-      <button type="button" id="photosViewerClose">Done</button>
-    </div>
-  </div>
-  </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Shahad Alqahtani · Software developer</div>
+</footer>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Screen">
+  <button type="button" id="viewerClose">Close</button>
+  <img id="viewerImg" alt="">
 </div>
-</div>
-</div>
-
-</div>
-
 <script>
-const projects = [
-            {
-                id: 'athar',
-                file: 'Athar.swift',
-                title: 'Athar',
-                desc: 'Leave a mark on the map — photos, places, and stories that stay.',
-                image: 'assets/projects/athar/logo.png',
-                appIcon: 'assets/projects/icons/athar-icon.png',
-                screens: [
-                    { src: 'assets/projects/athar/logo.png', label: 'brand' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-location-dot',
-                theme: 'theme-athar',
-                subtitle: 'Places · Community · iOS & Android',
-                status: 'In Development',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'Athar turns places into memories. Drop a photo on the map, share it with the world or your circle, and discover what others left nearby.',
-                features: [
-                    'Pin photos to real places on the map',
-                    'Public feed of nearby stories',
-                    'Follow people and see their drops',
-                    'Save favorites and revisit unlocked places',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android', 'Supabase', 'Maps'],
-                link: ''
-            },
-            {
-                id: 'sanad',
-                file: 'MrCrabMoney.swift',
-                title: 'Mr Crab',
-                desc: 'Money tracking, made clear — budgets, bills, and smarter spending.',
-                image: 'assets/projects/sanad/budget.jpg',
-                appIcon: 'assets/projects/icons/sanad-icon.png',
-                screens: [
-                    { src: 'assets/projects/sanad/budget.jpg', label: 'budget' },
-                    { src: 'assets/projects/sanad/invoices.jpg', label: 'invoices' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-wallet',
-                theme: 'theme-sanad',
-                subtitle: 'Money Tracking · iOS & Android',
-                status: 'In Development',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'Mr Crab helps you see where your money goes. Set a monthly budget, scan receipts, track spending by category, and build savings plans — with a character that keeps it fun.',
-                features: [
-                    'Monthly budget with remaining balance',
-                    'Scan invoices and capture details fast',
-                    'Weekly spending chart and smart tips',
-                    'Saved bills, warranties, and documents',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android', 'SwiftData', 'Vision'],
-                link: ''
-            },
-            {
-                id: 'laylat',
-                file: 'Beksela.swift',
-                title: 'Beksela',
-                desc: 'Game night in your pocket — party games ready when friends show up.',
-                image: 'assets/projects/akhir/01-home.png',
-                appIcon: 'assets/projects/icons/beksela-icon.png',
-                screens: [
-                    { src: 'assets/projects/akhir/01-home.png', label: 'home' },
-                    { src: 'assets/projects/akhir/02-letters.png', label: 'letters' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-gamepad',
-                theme: 'theme-laylat',
-                subtitle: 'Party Games · iOS & Android',
-                status: 'In Development',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'Beksela is built for gatherings. Pick a game, gather the room, and play — letter chains, lie detection, secret missions, and more. No cards. No setup. Just start.',
-                features: [
-                    'Letter chain — finish the word, keep the flow',
-                    'Who is lying — catch the bluff',
-                    'Secret missions with voting rounds',
-                    'Team modes for bigger groups',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android'],
-                link: ''
-            },
-            {
-                id: 'ghala',
-                file: 'Ghala.swift',
-                title: 'Ghala',
-                desc: 'A family app where moms guide and daughters prove progress with photos.',
-                image: 'assets/projects/ghala/who-uses.png',
-                appIcon: 'assets/projects/icons/ghala-icon.png',
-                screens: [
-                    { src: 'assets/projects/ghala/who-uses.png', label: 'profiles' },
-                    { src: 'assets/projects/ghala/mom-home.png', label: 'home' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-heart',
-                theme: 'theme-ghala',
-                subtitle: 'Family · Habits · iOS & Android',
-                status: 'In Development',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'Ghala connects mothers and daughters through simple routines. Assign tasks, confirm with photos, and celebrate progress with gifts — calm, clear, and built for home.',
-                features: [
-                    'Separate flows for mom and daughters',
-                    'Photo proof for completed tasks',
-                    'Gifts and rewards that feel earned',
-                    'A soft, family-first experience',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android'],
-                link: ''
-            },
-            {
-                id: 'rukn',
-                file: 'Rukn.swift',
-                title: 'Rukn',
-                desc: 'Find the right spot — shops and places, clear on the map.',
-                image: 'assets/projects/rukn/spot.png',
-                appIcon: 'assets/projects/icons/rukn-icon.png',
-                screens: [
-                    { src: 'assets/projects/rukn/spot.png', label: 'spot' },
-                    { src: 'assets/projects/rukn/map.png', label: 'map' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-store',
-                theme: 'theme-rukn',
-                subtitle: 'Map · Places · iOS & Android',
-                status: 'In Development',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'Rukn helps you discover and manage places with ease. Browse spots on the map, open rich details, and register shops in a clean, fast flow.',
-                features: [
-                    'Map view for spots and shops',
-                    'Clear detail pages for every place',
-                    'Shop registration made simple',
-                    'Fast browse from pin to info',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android'],
-                link: ''
-            },
-            {
-                id: '6',
-                file: 'StockMarket.cshtml',
-                title: 'Stock Market AI',
-                desc: 'Stock outlooks for beginners — clear, calm, and easy to read.',
-                image: 'assets/projects/stockmarket-ai.png',
-                appIcon: 'assets/projects/icons/stockmarket-ai.png',
-                cat: 'web',
-                icon: 'fa-chart-line',
-                theme: 'theme-ai',
-                subtitle: 'AI · Web · Beginner-Friendly',
-                status: 'Completed',
-                role: 'Full Stack Developer',
-                year: '2024',
-                overview: 'A web app that helps first-time investors understand market direction without the noise. Simple predictions, guided market views, and a clean path from landing page to insight.',
-                features: [
-                    'AI outlook — rise or fall, in plain language',
-                    'Guided market analysis flow',
-                    'Top companies for quick discovery',
-                    'Beginner-first layout and copy',
-                    'Built with ASP.NET, C#, and JavaScript'
-                ],
-                stack: ['ASP.NET', 'C#', 'JavaScript', 'HTML'],
-                link: ''
-            },
-            {
-                id: '7',
-                file: 'Sensic.swift',
-                title: 'Sensic',
-                desc: 'Music you can feel — haptics for deaf and hard-of-hearing users.',
-                image: 'assets/projects/sensic-home.png',
-                appIcon: 'assets/projects/icons/sensic.png',
-                screens: [
-                    { src: 'assets/projects/sensic-home.png', label: 'welcome' },
-                    { src: 'assets/projects/sensic-practice.png', label: 'practice' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-hand-sparkles',
-                theme: 'theme-sensic',
-                subtitle: 'Accessibility · Haptics · iOS & Android',
-                status: 'Live on App Store',
-                role: 'Mobile Developer',
-                year: '2025',
-                overview: 'Sensic turns sound into touch. Piano pulses, practice modes, and recordings — so music is felt, not only heard.',
-                features: [
-                    'Haptic pulses that follow the music',
-                    'Piano play with clear tactile feedback',
-                    'Record and practice sessions',
-                    'Designed for accessibility first',
-                    'Available on iOS & Android'
-                ],
-                stack: ['iOS', 'Android', 'Haptics', 'Accessibility'],
-                link: 'https://apps.apple.com/sa/app/sensic/id6776334462',
-                miro: {
-                    board: 'assets/projects/miro/team1-macro.png',
-                    label: 'TEAM1 · MACRO',
-                    title: 'From challenge to haptics',
-                    caption: 'From real user needs to a product you can feel — research, sketches, then Sensic.',
-                    phases: ['engage', 'investigate', 'act']
-                }
-            },
-            {
-                id: '5',
-                file: 'Investor.admin.ts',
-                title: 'Confidential',
-                desc: 'Investor project — live location admin, built end to end under NDA.',
-                secret: true,
-                appIcon: 'assets/projects/icons/confidential.png',
-                cat: 'web',
-                icon: 'fa-map-location-dot',
-                theme: 'theme-web',
-                subtitle: 'Flutter · Full Stack · Confidential',
-                status: 'Confidential',
-                role: 'Mobile / Full Stack',
-                year: '2025',
-                overview: 'A private investor product: real-time location on a map, admin controls, and a full stack delivery from Figma to Flutter and API. Details stay under NDA.',
-                features: [
-                    'Admin UI designed in Figma',
-                    'Live map tracking in real time',
-                    'Flutter for iOS & Android',
-                    'REST API and backend services',
-                    'Confidential — no public screens'
-                ],
-                stack: ['Figma', 'Flutter', 'iOS', 'Android', 'REST API'],
-                link: ''
-            },
-            {
-                id: '1',
-                file: 'LearningJourney.swift',
-                title: 'Learning Journey',
-                desc: 'Build a learning habit — streaks that stay kind when life gets busy.',
-                image: 'assets/projects/learningj-activity.png',
-                appIcon: 'assets/projects/icons/learning-journey.svg',
-                screens: [
-                    { src: 'assets/projects/learningj-onboarding.png', label: 'setup' },
-                    { src: 'assets/projects/learningj-activity.png', label: 'progress' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-route',
-                theme: 'theme-learningj',
-                subtitle: 'Habits · Learning · iOS & Android',
-                status: 'Live on GitHub',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'Learning Journey helps you learn a little every day. Set a goal, keep a streak, and use freeze days when you need a pause — progress without pressure.',
-                features: [
-                    'Set a goal for a week, month, or year',
-                    'Daily streaks with a clear calendar',
-                    'Freeze days that protect your streak',
-                    'Clean dark UI, focused and calm',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android'],
-                link: 'https://github.com/weuth02x1/LearningJ.git',
-                miro: {
-                    board: 'assets/projects/miro/hello-world.png',
-                    label: 'Hello World',
-                    title: 'The habit spark',
-                    caption: 'From challenge to product — the board that shaped streaks and freeze days.',
-                    phases: ['engage', 'investigate', 'act']
-                }
-            },
-            {
-                id: '3',
-                file: 'Wessal.swift',
-                title: 'Wessal',
-                desc: 'Picture communication made personal — your images, your voice, your cards.',
-                image: 'assets/projects/wessal-categories.png',
-                appIcon: 'assets/projects/icons/wessal.png',
-                screens: [
-                    { src: 'assets/projects/wessal-categories.png', label: 'categories' },
-                    { src: 'assets/projects/wessal-splash.png', label: 'splash' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-puzzle-piece',
-                theme: 'theme-wessal',
-                subtitle: 'PECS · Accessibility · iOS & Android',
-                status: 'In Development',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'Wessal is a PECS-style app for clearer everyday communication. Build your own cards with custom photos and recorded voice — organized, offline, and ready when you need them.',
-                features: [
-                    'Tap cards to communicate',
-                    'Custom photos on every card',
-                    'Record your own voice',
-                    'Works offline on device',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android', 'Accessibility'],
-                link: 'https://github.com/SarahAlowayridhi/weasel.git',
-                miro: {
-                    board: 'assets/projects/miro/be-the-impact.png',
-                    label: 'Be The Impact',
-                    title: 'Connection by design',
-                    caption: 'User flows and testing that grounded Wessal in real PECS needs.',
-                    phases: ['engage', 'investigate', 'act']
-                }
-            },
-            {
-                id: '2',
-                file: 'Orbit.swift',
-                title: 'ORBIT',
-                desc: 'Every goal becomes a planet — track today, explore your galaxy, challenge friends.',
-                image: 'assets/projects/orbit-orbs.png',
-                appIcon: 'assets/projects/icons/orbit.png',
-                screens: [
-                    { src: 'assets/projects/orbit-orbs.png', label: 'orbs' },
-                    { src: 'assets/projects/orbit-today.png', label: 'today' }
-                ],
-                cat: 'mobile',
-                icon: 'fa-globe',
-                theme: 'theme-orbit',
-                subtitle: 'Goals · Social · iOS & Android',
-                status: 'In Development',
-                role: 'Mobile Developer',
-                year: '2026',
-                overview: 'ORBIT turns goals into worlds. Check in daily, watch your orbs grow, and challenge friends in real time — progress that feels alive.',
-                features: [
-                    'Each goal is a unique planet',
-                    'Galaxy view of all your goals',
-                    'Daily tasks with clear check-offs',
-                    'Challenge friends and track wins',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android', 'Firebase'],
-                link: 'https://github.com/Saja12344/todoTask.git',
-                miro: {
-                    board: 'assets/projects/miro/level-up-team7.png',
-                    label: 'Level-Up',
-                    title: 'Level up the galaxy',
-                    caption: 'Research to roadmap — the journey that shaped ORBIT.',
-                    phases: ['engage', 'investigate', 'act']
-                }
-            },
-            {
-                id: '4',
-                file: 'Moviasme.swift',
-                title: 'Moviasme',
-                desc: 'Discover films, write reviews, and manage your profile on live data.',
-                image: 'assets/projects/moviasme-showcase.png',
-                appIcon: 'assets/projects/icons/moviasme.png',
-                layout: 'mockup',
-                mockupWide: true,
-                mockupCaptions: ['sign in', 'movie detail'],
-                cat: 'mobile',
-                icon: 'fa-film',
-                theme: 'theme-moviasme',
-                subtitle: 'Movies · API · iOS & Android',
-                status: 'Completed',
-                role: 'Mobile Developer',
-                year: '2025',
-                overview: 'Moviasme is a movie app connected to a live API. Sign in, browse, open rich details, leave reviews, and edit your profile — real data, end to end.',
-                features: [
-                    'Live movies, reviews, and profiles',
-                    'Create, edit, and delete reviews',
-                    'Search and curated movie rows',
-                    'Rich detail screens for every film',
-                    'Built for iOS & Android'
-                ],
-                stack: ['iOS', 'Android', 'REST API'],
-                link: 'https://github.com/SuhailaH20/Movieisme_Team5_M.git',
-                miro: {
-                    board: 'assets/projects/miro/pathways.png',
-                    label: 'PathWays',
-                    title: 'From design to live app',
-                    caption: 'From UI exploration to a shipping movie app with full API flows.',
-                    phases: ['engage', 'investigate', 'act']
-                }
-            }
-        ];
-
-const shortName = {
-  athar: 'Athar',
-  sanad: 'Mr Crab',
-  laylat: 'Beksela',
-  ghala: 'Ghala',
-  rukn: 'Rukn',
-  '6': 'Stocks',
-  '7': 'Sensic',
-  '5': 'Private',
-  '1': 'Journey',
-  '3': 'Wessal',
-  '2': 'ORBIT',
-  '4': 'Movies'
-};
-
-const hubTabMap = {
-  about: 'about', projects: 'projects', experience: 'experience', connect: 'connect',
-  education: 'about', skills: 'about', hub: 'projects'
-};
-
-const boot = document.getElementById('boot-screen');
-const phone = document.getElementById('phone');
-const hubTabs = document.querySelectorAll('[data-hub-tab]');
-const hubScreens = document.querySelectorAll('.page[data-hub-page]');
-let booted = true;
-
-function tickClock() {
-  const now = new Date();
-  const hh = now.getHours();
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  const nice = (hh % 12 || 12) + ':' + mm;
-  const d = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-  const clock = document.getElementById('lockClock');
-  const date = document.getElementById('lockDate');
-  const st = document.getElementById('statusTime');
-  if (clock) clock.textContent = nice;
-  if (st) st.textContent = nice;
-  if (date) date.textContent = d;
-}
-tickClock();
-setInterval(tickClock, 30000);
-
-function unlock() {
-  if (booted) return;
-  booted = true;
-  boot.classList.add('is-out');
-  phone.classList.add('is-on');
-  document.getElementById('stage').classList.add('is-home');
-  switchHubTab('projects');
-}
-
-document.getElementById('bootStartBtn').addEventListener('click', unlock);
-boot.addEventListener('click', unlock);
-boot.addEventListener('pointerup', e => {
-  if (e.pointerType === 'touch' || e.pointerType === 'mouse' || e.pointerType === 'pen') unlock();
-});
-document.addEventListener('keydown', e => {
-  if (!booted && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); unlock(); }
-});
-
-function switchHubTab(tabId) {
-  const target = hubTabMap[tabId] || 'projects';
-  hubScreens.forEach(s => s.classList.toggle('active', s.dataset.hubPage === target));
-  hubTabs.forEach(tab => {
-    const on = tab.dataset.hubTab === target;
-    tab.classList.toggle('active', on);
-    tab.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
-  if (target === 'about' && window.__layoutSkills) requestAnimationFrame(() => window.__layoutSkills());
-  history.replaceState(null, '', '#' + target);
-}
-
-hubTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    if (!booted) unlock();
-    switchHubTab(tab.dataset.hubTab);
-  });
-});
-
-const projectMap = Object.fromEntries(projects.map(p => [p.id, p]));
-const projectsGrid = document.getElementById('projectsGrid');
-let projectStories = {};
-const projectModal = document.getElementById('projectModal');
-const modalCover = document.getElementById('modalCover');
-const modalClose = document.getElementById('modalClose');
-const modalBackdrop = document.getElementById('modalBackdrop');
-const modalMiroSection = document.getElementById('modalMiroSection');
-const modalMiroTitle = document.getElementById('modalMiroTitle');
-const modalMiroCaption = document.getElementById('modalMiroCaption');
-const modalMiroPhases = document.getElementById('modalMiroPhases');
-const modalMiroImage = document.getElementById('modalMiroImage');
-const modalMiroScroll = document.getElementById('modalMiroScroll');
-const photosModal = document.getElementById('photosModal');
-const photosViewer = document.getElementById('photosViewer');
-
-const lifePhotos = [
-  { src: 'assets/life/plaque.jpg', label: 'plaque · cohort 5' },
-  { src: 'assets/life/grad.jpg', label: 'academy stage' },
-  { src: 'assets/life/celebrate.jpg', label: 'grad night' },
-  { src: 'assets/life/certificate.jpg', label: 'academy certificate' },
-  { src: 'assets/life/desk.jpg', label: 'desk' },
-  { src: 'assets/life/cert-tuwaiq-aspnet.png', label: 'ASP.NET · Tuwaiq', fit: 'contain' },
-  { src: 'assets/life/cert-python-basics.png', label: 'Python · Michigan', fit: 'contain' },
-  { src: 'assets/life/cert-backend.png', label: 'Back-end · 120h', fit: 'contain' }
-];
-
-function renderProjects() {
-  const stories = {
-    athar: 'Athar is about leaving a mark that stays on a real place. A photo is pinned to the map, then shared with everyone nearby or kept inside a circle. Other people\'s drops become a public feed of stories you can walk toward. You can follow someone, save a favorite, and come back to a place you already unlocked. It is a community product for iOS and Android, still in development, built around maps and a place for the stories to live.',
-    sanad: 'Mr Crab is money tracking that stays readable. A monthly budget shows what is left, not only what already left. Receipts can be scanned so the details do not have to be typed by hand. Spending is grouped, a weekly chart shows the shape of the month, and tips stay practical. Bills, warranties, and documents have a place to sit instead of disappearing into a camera roll. The character keeps it light. It is in development for iOS and Android.',
-    laylat: 'Beksela is for the moment friends are already in the room and nobody wants to set anything up. There are no cards to deal. You pick a game and start. A letter chain keeps a word moving around the group. Who-is-lying is a bluff you have to catch. Secret missions run in voting rounds, and team modes open the night up for a bigger group. It is a party-game app in development for iOS and Android.',
-    ghala: 'Ghala is a home between a mother and her daughters. The flows are separate, because the two roles are not the same: one guides, the others show the work. A task is finished with a photo, so progress is visible instead of argued. Gifts sit at the end of that proof, earned rather than handed out. The tone stays soft and meant for the house. It is in development for iOS and Android.',
-    rukn: 'Rukn is how a place becomes easy to find and easy to understand. Spots and shops sit on a map. A pin opens a clear detail page instead of a cluttered listing. Registering a shop is a short path, not a form that feels like paperwork. Browse from the pin to the information and back. It is in development for iOS and Android.',
-    '6': 'Stock Market AI is a finished web app for someone opening the market for the first time. The outlook is plain: rise or fall, said in language a beginner can use. A guided analysis walks from the landing page to the insight without the usual noise. Top companies are there for a quick look around. Shahad built it full stack in 2024 with ASP.NET, C#, JavaScript, and HTML.',
-    '7': 'Sensic is music for people who feel it. Sound becomes touch: haptic pulses follow the piece, a piano answers under the hand, and practice and recording give the session a shape. It was designed accessibility-first, from real user needs through to a product on the App Store, for iOS and Android. Shahad built the mobile side in 2025.',
-    '5': 'This one stays private. It is an investor product under NDA: live location on a map, admin controls, and a full delivery from a Figma design to Flutter on iOS and Android, with a REST API behind it. The screens are not public. What can be said is the range — design, mobile, and backend — shipped as one confidential build in 2025.',
-    '1': 'Learning Journey is a habit that stays kind when a day is missed. You set a goal for a week, a month, or a year, then keep a daily streak on a calendar you can actually read. Freeze days protect the streak when life interrupts, so progress does not turn into punishment. The interface is dark, quiet, and focused. It is on GitHub, built for iOS and Android in 2026.',
-    '3': 'Wessal is picture communication, in the spirit of PECS, made personal. Cards are tapped to say something. Each card can carry a photo that belongs to that person, and a voice they recorded themselves. Categories keep the cards findable. It works offline, on the device, when a connection is the last thing you should need. It is in development for iOS and Android, with accessibility as the point of the product.',
-    '2': 'ORBIT treats a goal as a world, not a checkbox. Each goal is its own planet. A galaxy view holds all of them. The day is a list of tasks you can check off, and friends can be challenged in real time so the progress is shared. It is in development for iOS and Android, with Firebase behind the live part, in 2026.',
-    '4': 'Moviasme is a completed movie app on live data. Sign in, browse curated rows, search, and open a film into a real detail screen. Reviews can be written, edited, and deleted. The profile is part of the same account, not a separate demo. Shahad built it for iOS and Android in 2025, on a REST API, from the interface through to the live flows.'
-  };
-
-  projectStories = stories;
-  projectsGrid.innerHTML = projects.map(p => {
-    const name = shortName[p.id] || p.title;
-    const icon = p.appIcon
-      ? '<span class="app-icon"><img src="' + p.appIcon + '" alt=""></span>'
-      : '<span class="app-icon fallback">' + name.slice(0, 1) + '</span>';
-    return '<button type="button" class="app" data-project="' + p.id + '">' +
-      icon + '<span class="app-name">' + name + '</span></button>';
-  }).join('');
-}
-
-function openPhotosModal() {
-  photosModal.classList.add('open');
-  photosModal.setAttribute('aria-hidden', 'false');
-}
-
-function closePhotosModal() {
-  photosModal.classList.remove('open');
-  photosModal.setAttribute('aria-hidden', 'true');
-  closePhotosViewer();
-}
-
-function openPhotosViewer(index) {
-  const ph = lifePhotos[index];
-  if (!ph) return;
-  const img = document.getElementById('photosViewerImg');
-  img.src = ph.src;
-  img.className = ph.fit === 'contain' ? 'is-cert' : '';
-  document.getElementById('photosViewerCaption').textContent = ph.label;
-  photosViewer.classList.add('open');
-  photosViewer.setAttribute('aria-hidden', 'false');
-}
-
-function closePhotosViewer() {
-  photosViewer.classList.remove('open');
-  photosViewer.setAttribute('aria-hidden', 'true');
-}
-
-function setModalCover(p) {
-  if (p.secret) {
-    modalCover.className = 'modal-cover modal-cover--secret';
-    modalCover.innerHTML = 'private · no screenshots';
-    return;
-  }
-  if (p.layout === 'mockup') {
-    modalCover.className = 'modal-cover modal-cover--mockup';
-    const caps = (p.mockupCaptions || []).map(c => '<span>' + c + '</span>').join('');
-    modalCover.innerHTML = '<img src="' + p.image + '" alt="">' + (caps ? '<div class="modal-mockup-captions">' + caps + '</div>' : '');
-    return;
-  }
-  if (p.screens && p.screens.length >= 2) {
-    modalCover.className = 'modal-cover modal-cover--showcase';
-    modalCover.innerHTML = p.screens.map(s =>
-      '<div class="modal-phone"><img src="' + s.src + '" alt=""><span class="modal-phone-label">' + s.label + '</span></div>'
-    ).join('');
-    return;
-  }
-  modalCover.className = 'modal-cover';
-  modalCover.innerHTML = '<img src="' + p.image + '" alt="">';
-}
-
-function setModalMiro(p) {
-  if (!p.miro) { modalMiroSection.hidden = true; return; }
-  modalMiroSection.hidden = false;
-  modalMiroTitle.textContent = p.miro.title || 'start';
-  modalMiroCaption.textContent = p.miro.caption || '';
-  modalMiroPhases.innerHTML = p.miro.phases.map(ph => '<span class="miro-phase">' + ph + '</span>').join('');
-  modalMiroImage.src = p.miro.board;
-  if (modalMiroScroll) modalMiroScroll.scrollLeft = 0;
-}
-
-function openProjectModal(id) {
-  const p = projectMap[id];
-  if (!p) return;
-  document.getElementById('modalFile').textContent = p.file;
-  document.getElementById('modalTitle').textContent = p.title;
-  document.getElementById('modalSubtitle').textContent = p.subtitle;
-  document.getElementById('modalOverview').textContent = projectStories[p.id] || p.overview;
-  document.getElementById('modalMeta').innerHTML =
-    '<div><span>status</span><strong>' + p.status + '</strong></div>' +
-    '<div><span>role</span><strong>' + p.role + '</strong></div>' +
-    '<div><span>year</span><strong>' + p.year + '</strong></div>';
-  document.getElementById('modalFeatures').innerHTML = p.features.map(f => '<li>' + f + '</li>').join('');
-  document.getElementById('modalTags').innerHTML = p.stack.map(t => '<span class="modal-tag">' + t + '</span>').join('');
-  setModalCover(p);
-  setModalMiro(p);
-  const link = document.getElementById('modalLink');
-  if (p.link) {
-    link.href = p.link;
-    link.textContent = p.link.includes('apps.apple.com') ? 'App Store' : 'GitHub';
-    link.style.display = '';
-  } else link.style.display = 'none';
-  projectModal.classList.add('open');
-  projectModal.setAttribute('aria-hidden', 'false');
-}
-
-function closeProjectModal() {
-  projectModal.classList.remove('open');
-  projectModal.setAttribute('aria-hidden', 'true');
-}
-
-projectsGrid.addEventListener('click', e => {
-  if (e.target.closest('[data-photos]')) {
-    openPhotosModal();
-    return;
-  }
-  const app = e.target.closest('[data-project]');
-  if (app) openProjectModal(app.dataset.project);
-});
-modalClose.addEventListener('click', closeProjectModal);
-modalBackdrop.addEventListener('click', closeProjectModal);
-document.getElementById('photosClose').addEventListener('click', closePhotosModal);
-document.getElementById('photosBackdrop').addEventListener('click', closePhotosModal);
-document.getElementById('photosGrid').addEventListener('click', e => {
-  const btn = e.target.closest('[data-photo-index]');
-  if (btn) openPhotosViewer(Number(btn.dataset.photoIndex));
-});
-document.getElementById('photosViewerClose').addEventListener('click', closePhotosViewer);
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (photosViewer.classList.contains('open')) closePhotosViewer();
-  else if (photosModal.classList.contains('open')) closePhotosModal();
-  else closeProjectModal();
-});
-
-document.getElementById('connectCopyEmail').addEventListener('click', () => {
-  const btn = document.getElementById('connectCopyEmail');
-  navigator.clipboard?.writeText('Shahad0x66@gmail.com').then(() => {
-    btn.textContent = 'copied';
-    setTimeout(() => btn.textContent = 'copy', 1200);
-  });
-});
-
-// skills drag
-const SKILL_KEY = 'shahad-skill-pos-v2';
-function initSkillBoard() {
-  const board = document.getElementById('skillBoard');
-  if (!board) return;
-  const boxes = [...board.querySelectorAll('.skill-box')];
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(SKILL_KEY) || '{}'); } catch (_) {}
-
-  const placeDefault = (box, i) => {
-    const w = Math.max(board.clientWidth, 260);
-    const h = Math.max(board.clientHeight, 300);
-    const cols = 3;
-    const x = 10 + (i % cols) * ((w - 20) / cols);
-    const y = 12 + Math.floor(i / cols) * 46 + (i % 4) * 2;
-    box.style.left = Math.min(x, w - 80) + 'px';
-    box.style.top = Math.min(y, h - 40) + 'px';
-  };
-
-  const layout = () => {
-    if (board.clientWidth < 40) return;
-    boxes.forEach((box, i) => {
-      const s = saved[box.dataset.skill];
-      if (s) {
-        box.style.left = Math.min(s.x, board.clientWidth - box.offsetWidth) + 'px';
-        box.style.top = Math.min(s.y, board.clientHeight - box.offsetHeight) + 'px';
-      } else placeDefault(box, i);
-    });
-  };
-  window.__layoutSkills = layout;
-
-  boxes.forEach(box => {
-    let drag = false, ox = 0, oy = 0, sl = 0, st = 0;
-    box.addEventListener('pointerdown', e => {
-      drag = true; box.classList.add('is-dragging');
-      box.setPointerCapture(e.pointerId);
-      ox = e.clientX; oy = e.clientY;
-      sl = parseFloat(box.style.left) || 0;
-      st = parseFloat(box.style.top) || 0;
-      e.preventDefault();
-    });
-    box.addEventListener('pointermove', e => {
-      if (!drag) return;
-      let nx = sl + e.clientX - ox;
-      let ny = st + e.clientY - oy;
-      nx = Math.max(0, Math.min(board.clientWidth - box.offsetWidth, nx));
-      ny = Math.max(0, Math.min(board.clientHeight - box.offsetHeight, ny));
-      box.style.left = nx + 'px';
-      box.style.top = ny + 'px';
-    });
-    const end = e => {
-      if (!drag) return;
-      drag = false; box.classList.remove('is-dragging');
-      try { box.releasePointerCapture(e.pointerId); } catch (_) {}
-      saved[box.dataset.skill] = { x: parseFloat(box.style.left)||0, y: parseFloat(box.style.top)||0 };
-      localStorage.setItem(SKILL_KEY, JSON.stringify(saved));
-    };
-    box.addEventListener('pointerup', end);
-    box.addEventListener('pointercancel', end);
-  });
-
-  document.getElementById('skillReset').addEventListener('click', () => {
-    localStorage.removeItem(SKILL_KEY); saved = {}; layout();
-  });
-
-  document.querySelectorAll('.skill-filter').forEach(btn => {
+  const viewer = document.getElementById('viewer');
+  const viewerImg = document.getElementById('viewerImg');
+  document.querySelectorAll('[data-full]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.skill-filter').forEach(b => b.classList.toggle('active', b === btn));
-      const cat = btn.dataset.skillCat;
-      boxes.forEach(box => {
-        box.classList.toggle('filter-hidden', cat !== 'all' && box.dataset.skillCat !== cat);
-      });
+      const img = btn.querySelector('img');
+      viewerImg.src = btn.dataset.full;
+      viewerImg.alt = img ? img.alt : '';
+      viewer.classList.add('open');
     });
   });
-}
-
-function fitScreen() {
-  const stage = document.getElementById('stage');
-  const phone = document.getElementById('phone');
-  if (!stage || !phone) return;
-  phone.style.top = '0px';
-  phone.style.height = '100%';
-  const gap = stage.getBoundingClientRect().top - phone.getBoundingClientRect().top;
-  if (Math.abs(gap) > 0.5) {
-    phone.style.top = gap + 'px';
-    phone.style.height = 'calc(100% - ' + gap + 'px)';
-  } else {
-    phone.style.top = '';
-    phone.style.height = '';
-  }
-}
-fitScreen();
-requestAnimationFrame(fitScreen);
-window.addEventListener('resize', fitScreen);
-
-renderProjects();
-
-(function buildSky() {
-  const field = document.getElementById('starfield');
-  const night = field && field.parentElement;
-  if (!field || !night) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mobile = window.matchMedia('(max-width: 899px)').matches;
-  const count = mobile ? 22 : 42;
-  const bits = [];
-  for (let i = 0; i < count; i++) {
-    const spark = i % 13 === 0;
-    const bright = !spark && i % 7 === 0;
-    const drift = i % 4 === 0;
-    const size = spark ? 14 : (bright ? 3.2 + (i % 3) * 0.6 : 1.6 + (i % 4) * 0.45);
-    const cls = 'star' + (bright ? ' star-bright' : '') + (spark ? ' star-spark' : '') + (drift ? ' star-drift' : '');
-    const tw = (2.6 + (i % 8) * 0.48).toFixed(2);
-    const td = (-((i * 0.41) % 7)).toFixed(2);
-    const dx = (i % 2 ? 1 : -1) * (8 + (i % 5) * 4);
-    const dy = ((i % 3) - 1) * 5;
-    const left = (Math.random() * 94).toFixed(1);
-    const top = (Math.random() * 68).toFixed(1);
-    bits.push('<span class="' + cls + '" style="left:' + left + '%;top:' + top + '%;width:' + size + 'px;height:' + size + 'px;--tw:' + tw + 's;--td:' + td + 's;--dx:' + dx + 'px;--dy:' + dy + 'px;--dd:' + (18 + (i % 7) * 3) + 's;--ddelay:' + td + 's"></span>');
-  }
-  field.innerHTML = bits.join('');
-  if (reduce) return;
-  let timer = 0;
-  const spawn = () => {
-    const el = document.createElement('span');
-    el.className = 'shoot';
-    const rot = 18 + Math.random() * 16;
-    el.style.left = (16 + Math.random() * 28) + '%';
-    el.style.top = (16 + Math.random() * 42) + '%';
-    el.style.setProperty('--rot', rot.toFixed(1) + 'deg');
-    el.style.setProperty('--sx', (200 + Math.random() * 120).toFixed(0) + 'px');
-    el.style.setProperty('--sy', (36 + Math.random() * 40).toFixed(0) + 'px');
-    el.style.setProperty('--sd', (1.05 + Math.random() * 0.5).toFixed(2) + 's');
-    night.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
-    timer = window.setTimeout(spawn, 3000 + Math.random() * 5000);
-  };
-  timer = window.setTimeout(spawn, 900);
-  window.addEventListener('pagehide', () => window.clearTimeout(timer));
-})();
-initSkillBoard();
-window.startSite = unlock;
-switchHubTab(hubTabMap[location.hash.slice(1)] || 'projects');
+  document.getElementById('viewerClose').addEventListener('click', () => viewer.classList.remove('open'));
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') viewer.classList.remove('open'); });
 </script>
 </body>
 </html>
